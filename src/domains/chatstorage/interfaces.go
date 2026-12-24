@@ -26,7 +26,10 @@ type IChatStorageRepository interface {
 	StoreMessage(message *Message) error
 	StoreMessageEdit(edit *MessageEdit) error
 	StoreMessagesBatch(messages []*Message) error
-	GetMessageByID(id string) (*Message, error)                                 // New method for efficient ID-only search
+	GetMessageByID(id string) (*Message, error) // New method for efficient ID-only search
+	// UpdateMessageMedia replaces only the media location and integrity fields of
+	// one device's stored message, leaving content and every other field as is.
+	UpdateMessageMedia(deviceID, chatJID, messageID string, media MessageMedia) error
 	GetMessageByIDAndDevice(deviceID, id string) (*Message, error)              // Device-scoped ID lookup for device-isolated flows
 	GetMessageByIDChatAndDevice(deviceID, chatJID, id string) (*Message, error) // Full storage identity lookup for chat-scoped flows
 	GetMessageEdits(originalMessageID, deviceID string) ([]*MessageEdit, error)
